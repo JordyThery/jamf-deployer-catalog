@@ -2,7 +2,6 @@ resource "jamfplatform_pro_policy" "enrollment" {
   disk_encryption = {
     action = "none"
   }
-  dock_items = {}
   efi_password = {
     of_mode = "none"
   }
@@ -13,33 +12,26 @@ resource "jamfplatform_pro_policy" "enrollment" {
     update_locate_database = false
   }
   general = {
-    category_id = var.dep_category_ids["Provisioning"]
-    date_time_limitations = {
-    }
+    category_id                     = var.dep_category_ids["Provisioning"]
     enabled                         = true
     frequency                       = "Ongoing"
     limit_to_jamf_pro_assigned_user = false
     name                            = "${var.name_prefix}Enrollment"
-    network_limitations = {
-    }
-    network_requirements        = "Any"
-    notify_on_each_failed_retry = false
-    offline                     = false
-    override_default_settings = {
-    }
-    retry_attempts                = -1
-    retry_event                   = "none"
-    site_id                       = "-1"
-    target_drive                  = "/"
-    trigger_checkin               = false
-    trigger_enrollment_complete   = true
-    trigger_login                 = false
-    trigger_network_state_changed = false
-    trigger_startup               = false
+    network_requirements            = "Any"
+    notify_on_each_failed_retry     = false
+    offline                         = false
+    retry_attempts                  = -1
+    retry_event                     = "none"
+    site_id                         = "-1"
+    target_drive                    = "/"
+    trigger_checkin                 = false
+    trigger_enrollment_complete     = true
+    trigger_login                   = false
+    trigger_network_state_changed   = false
+    trigger_startup                 = false
   }
   maintenance = {
     fix_byhost_files        = false
-    fix_disk_permissions    = false
     flush_system_caches     = false
     flush_user_caches       = false
     install_cached_packages = false
@@ -53,7 +45,6 @@ resource "jamfplatform_pro_policy" "enrollment" {
   packages = {
     distribution_point = "default"
   }
-  printers = {}
   restart_options = {
     delay_minutes                  = 0
     file_vault_2_reboot            = false
@@ -97,7 +88,6 @@ resource "jamfplatform_pro_policy" "enrollment" {
       user_ids       = []
     }
   }
-  scripts = {}
   self_service = {
     categories = [
     ]
@@ -117,7 +107,6 @@ resource "jamfplatform_pro_policy" "first_run" {
   disk_encryption = {
     action = "none"
   }
-  dock_items = {}
   efi_password = {
     of_mode = "none"
   }
@@ -127,34 +116,27 @@ resource "jamfplatform_pro_policy" "first_run" {
     update_locate_database = false
   }
   general = {
-    category_id = var.dep_category_ids["Provisioning"]
-    date_time_limitations = {
-    }
+    category_id                     = var.dep_category_ids["Provisioning"]
     enabled                         = true
     frequency                       = "Ongoing"
     limit_to_jamf_pro_assigned_user = false
     name                            = "${var.name_prefix}First Run"
-    network_limitations = {
-    }
-    network_requirements        = "Any"
-    notify_on_each_failed_retry = false
-    offline                     = false
-    override_default_settings = {
-    }
-    retry_attempts                = -1
-    retry_event                   = "none"
-    site_id                       = "-1"
-    target_drive                  = "/"
-    trigger_checkin               = false
-    trigger_enrollment_complete   = false
-    trigger_login                 = false
-    trigger_network_state_changed = false
-    trigger_other                 = "FirstRun"
-    trigger_startup               = false
+    network_requirements            = "Any"
+    notify_on_each_failed_retry     = false
+    offline                         = false
+    retry_attempts                  = -1
+    retry_event                     = "none"
+    site_id                         = "-1"
+    target_drive                    = "/"
+    trigger_checkin                 = false
+    trigger_enrollment_complete     = false
+    trigger_login                   = false
+    trigger_network_state_changed   = false
+    trigger_other                   = "FirstRun"
+    trigger_startup                 = false
   }
   maintenance = {
     fix_byhost_files        = false
-    fix_disk_permissions    = false
     flush_system_caches     = false
     flush_user_caches       = false
     install_cached_packages = false
@@ -168,7 +150,6 @@ resource "jamfplatform_pro_policy" "first_run" {
   packages = {
     distribution_point = "default"
   }
-  printers = {}
   restart_options = {
     delay_minutes                  = 0
     file_vault_2_reboot            = false
@@ -209,22 +190,20 @@ resource "jamfplatform_pro_policy" "first_run" {
       user_ids           = []
     }
   }
-  scripts = {
-    scripts = [
-      {
-        id       = jamfplatform_pro_script.installrosetta_sh.id
-        priority = "Before"
-      },
-      {
-        id       = jamfplatform_pro_script.deleteappleapps_sh.id
-        priority = "After"
-      },
-      {
-        id       = jamfplatform_pro_script.firstruncomplete_sh.id
-        priority = "After"
-      },
-    ]
-  }
+  script_assignments = [
+    {
+      id       = jamfplatform_pro_script.installrosetta_sh.id
+      priority = "Before"
+    },
+    {
+      id       = jamfplatform_pro_script.deleteappleapps_sh.id
+      priority = "After"
+    },
+    {
+      id       = jamfplatform_pro_script.firstruncomplete_sh.id
+      priority = "After"
+    },
+  ]
   self_service = {
     categories = [
     ]
@@ -244,7 +223,6 @@ resource "jamfplatform_pro_policy" "user_initiated_enrollment" {
   disk_encryption = {
     action = "none"
   }
-  dock_items = {}
   efi_password = {
     of_mode = "none"
   }
@@ -254,33 +232,26 @@ resource "jamfplatform_pro_policy" "user_initiated_enrollment" {
     update_locate_database = false
   }
   general = {
-    category_id = var.dep_category_ids["Provisioning"]
-    date_time_limitations = {
-    }
+    category_id                     = var.dep_category_ids["Provisioning"]
     enabled                         = true
     frequency                       = "Ongoing"
     limit_to_jamf_pro_assigned_user = false
     name                            = "${var.name_prefix}User-Initiated Enrollment"
-    network_limitations = {
-    }
-    network_requirements        = "Any"
-    notify_on_each_failed_retry = false
-    offline                     = false
-    override_default_settings = {
-    }
-    retry_attempts                = -1
-    retry_event                   = "none"
-    site_id                       = "-1"
-    target_drive                  = "/"
-    trigger_checkin               = false
-    trigger_enrollment_complete   = false
-    trigger_login                 = false
-    trigger_network_state_changed = false
-    trigger_startup               = false
+    network_requirements            = "Any"
+    notify_on_each_failed_retry     = false
+    offline                         = false
+    retry_attempts                  = -1
+    retry_event                     = "none"
+    site_id                         = "-1"
+    target_drive                    = "/"
+    trigger_checkin                 = false
+    trigger_enrollment_complete     = false
+    trigger_login                   = false
+    trigger_network_state_changed   = false
+    trigger_startup                 = false
   }
   maintenance = {
     fix_byhost_files        = false
-    fix_disk_permissions    = false
     flush_system_caches     = false
     flush_user_caches       = false
     install_cached_packages = false
@@ -294,7 +265,6 @@ resource "jamfplatform_pro_policy" "user_initiated_enrollment" {
   packages = {
     distribution_point = "default"
   }
-  printers = {}
   restart_options = {
     delay_minutes                  = 0
     file_vault_2_reboot            = false
@@ -338,18 +308,16 @@ resource "jamfplatform_pro_policy" "user_initiated_enrollment" {
       user_ids       = []
     }
   }
-  scripts = {
-    scripts = [
-      {
-        id          = jamfplatform_pro_script.promptforclassification_sh.id
-        parameter_4 = "2c8b8eef-2d9d-4c6c-a9f3-4b3ab8f1c396"
-        parameter_5 = "brnDWNK9Hz_vVoflrt7z-0Mt9RPKckl30VlDds6lmIoyWc58f7_lJddUdodAkSS5"
-        parameter_6 = "${var.name_prefix}Classification"
-        parameter_7 = "FirstRun"
-        priority    = "After"
-      },
-    ]
-  }
+  script_assignments = [
+    {
+      id          = jamfplatform_pro_script.promptforclassification_sh.id
+      parameter_4 = "2c8b8eef-2d9d-4c6c-a9f3-4b3ab8f1c396"
+      parameter_5 = "brnDWNK9Hz_vVoflrt7z-0Mt9RPKckl30VlDds6lmIoyWc58f7_lJddUdodAkSS5"
+      parameter_6 = "${var.name_prefix}Classification"
+      parameter_7 = "FirstRun"
+      priority    = "After"
+    },
+  ]
   self_service = {
     categories = [
     ]
@@ -372,7 +340,6 @@ resource "jamfplatform_pro_policy" "wait_for_profiles" {
   disk_encryption = {
     action = "none"
   }
-  dock_items = {}
   efi_password = {
     of_mode = "none"
   }
@@ -382,34 +349,27 @@ resource "jamfplatform_pro_policy" "wait_for_profiles" {
     update_locate_database = false
   }
   general = {
-    category_id = var.dep_category_ids["Provisioning"]
-    date_time_limitations = {
-    }
+    category_id                     = var.dep_category_ids["Provisioning"]
     enabled                         = true
     frequency                       = "Ongoing"
     limit_to_jamf_pro_assigned_user = false
     name                            = "${var.name_prefix}Wait for Profiles"
-    network_limitations = {
-    }
-    network_requirements        = "Any"
-    notify_on_each_failed_retry = false
-    offline                     = false
-    override_default_settings = {
-    }
-    retry_attempts                = -1
-    retry_event                   = "none"
-    site_id                       = "-1"
-    target_drive                  = "/"
-    trigger_checkin               = false
-    trigger_enrollment_complete   = false
-    trigger_login                 = false
-    trigger_network_state_changed = false
-    trigger_other                 = "WaitForProfiles"
-    trigger_startup               = false
+    network_requirements            = "Any"
+    notify_on_each_failed_retry     = false
+    offline                         = false
+    retry_attempts                  = -1
+    retry_event                     = "none"
+    site_id                         = "-1"
+    target_drive                    = "/"
+    trigger_checkin                 = false
+    trigger_enrollment_complete     = false
+    trigger_login                   = false
+    trigger_network_state_changed   = false
+    trigger_other                   = "WaitForProfiles"
+    trigger_startup                 = false
   }
   maintenance = {
     fix_byhost_files        = false
-    fix_disk_permissions    = false
     flush_system_caches     = false
     flush_user_caches       = false
     install_cached_packages = false
@@ -423,7 +383,6 @@ resource "jamfplatform_pro_policy" "wait_for_profiles" {
   packages = {
     distribution_point = "default"
   }
-  printers = {}
   restart_options = {
     delay_minutes                  = 0
     file_vault_2_reboot            = false
@@ -464,14 +423,12 @@ resource "jamfplatform_pro_policy" "wait_for_profiles" {
       user_ids           = []
     }
   }
-  scripts = {
-    scripts = [
-      {
-        id       = jamfplatform_pro_script.waitforprofiles_sh.id
-        priority = "After"
-      },
-    ]
-  }
+  script_assignments = [
+    {
+      id       = jamfplatform_pro_script.waitforprofiles_sh.id
+      priority = "After"
+    },
+  ]
   self_service = {
     categories = [
     ]

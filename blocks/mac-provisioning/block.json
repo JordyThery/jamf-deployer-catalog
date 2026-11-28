@@ -53,5 +53,5 @@
   },
   "settings": [],
   "summary": "First-run workflow for new Macs: enrollment and first-run policies, waiting for profiles, Rosetta 2, removing unneeded Apple apps, and a Self Service item that asks how a Mac is used.",
-  "version": "1.0.0"
+  "version": "1.0.1"
 }

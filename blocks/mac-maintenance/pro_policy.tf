@@ -2,7 +2,6 @@ resource "jamfplatform_pro_policy" "collect_logs" {
   disk_encryption = {
     action = "none"
   }
-  dock_items = {}
   efi_password = {
     of_mode = "none"
   }
@@ -12,33 +11,26 @@ resource "jamfplatform_pro_policy" "collect_logs" {
     update_locate_database = false
   }
   general = {
-    category_id = var.dep_category_ids["Global"]
-    date_time_limitations = {
-    }
+    category_id                     = var.dep_category_ids["Global"]
     enabled                         = true
     frequency                       = "Ongoing"
     limit_to_jamf_pro_assigned_user = false
     name                            = "${var.name_prefix}Collect Logs"
-    network_limitations = {
-    }
-    network_requirements        = "Any"
-    notify_on_each_failed_retry = false
-    offline                     = false
-    override_default_settings = {
-    }
-    retry_attempts                = -1
-    retry_event                   = "none"
-    site_id                       = "-1"
-    target_drive                  = "/"
-    trigger_checkin               = false
-    trigger_enrollment_complete   = false
-    trigger_login                 = false
-    trigger_network_state_changed = false
-    trigger_startup               = false
+    network_requirements            = "Any"
+    notify_on_each_failed_retry     = false
+    offline                         = false
+    retry_attempts                  = -1
+    retry_event                     = "none"
+    site_id                         = "-1"
+    target_drive                    = "/"
+    trigger_checkin                 = false
+    trigger_enrollment_complete     = false
+    trigger_login                   = false
+    trigger_network_state_changed   = false
+    trigger_startup                 = false
   }
   maintenance = {
     fix_byhost_files        = false
-    fix_disk_permissions    = false
     flush_system_caches     = false
     flush_user_caches       = false
     install_cached_packages = false
@@ -52,7 +44,6 @@ resource "jamfplatform_pro_policy" "collect_logs" {
   packages = {
     distribution_point = "default"
   }
-  printers = {}
   restart_options = {
     delay_minutes                  = 0
     file_vault_2_reboot            = false
@@ -95,14 +86,12 @@ resource "jamfplatform_pro_policy" "collect_logs" {
       user_ids       = []
     }
   }
-  scripts = {
-    scripts = [
-      {
-        id       = jamfplatform_pro_script.collectlogs_sh.id
-        priority = "After"
-      },
-    ]
-  }
+  script_assignments = [
+    {
+      id       = jamfplatform_pro_script.collectlogs_sh.id
+      priority = "After"
+    },
+  ]
   self_service = {
     categories = [
     ]
@@ -125,7 +114,6 @@ resource "jamfplatform_pro_policy" "submit_inventory_on_start_up" {
   disk_encryption = {
     action = "none"
   }
-  dock_items = {}
   efi_password = {
     of_mode = "none"
   }
@@ -135,33 +123,26 @@ resource "jamfplatform_pro_policy" "submit_inventory_on_start_up" {
     update_locate_database = false
   }
   general = {
-    category_id = var.dep_category_ids["Global"]
-    date_time_limitations = {
-    }
+    category_id                     = var.dep_category_ids["Global"]
     enabled                         = true
     frequency                       = "Ongoing"
     limit_to_jamf_pro_assigned_user = false
     name                            = "${var.name_prefix}Submit Inventory - On Start-Up"
-    network_limitations = {
-    }
-    network_requirements        = "Any"
-    notify_on_each_failed_retry = false
-    offline                     = true
-    override_default_settings = {
-    }
-    retry_attempts                = -1
-    retry_event                   = "none"
-    site_id                       = "-1"
-    target_drive                  = "/"
-    trigger_checkin               = false
-    trigger_enrollment_complete   = false
-    trigger_login                 = false
-    trigger_network_state_changed = false
-    trigger_startup               = true
+    network_requirements            = "Any"
+    notify_on_each_failed_retry     = false
+    offline                         = true
+    retry_attempts                  = -1
+    retry_event                     = "none"
+    site_id                         = "-1"
+    target_drive                    = "/"
+    trigger_checkin                 = false
+    trigger_enrollment_complete     = false
+    trigger_login                   = false
+    trigger_network_state_changed   = false
+    trigger_startup                 = true
   }
   maintenance = {
     fix_byhost_files        = false
-    fix_disk_permissions    = false
     flush_system_caches     = false
     flush_user_caches       = false
     install_cached_packages = false
@@ -175,7 +156,6 @@ resource "jamfplatform_pro_policy" "submit_inventory_on_start_up" {
   packages = {
     distribution_point = "default"
   }
-  printers = {}
   restart_options = {
     delay_minutes                  = 0
     file_vault_2_reboot            = false
@@ -216,7 +196,6 @@ resource "jamfplatform_pro_policy" "submit_inventory_on_start_up" {
       user_ids       = []
     }
   }
-  scripts = {}
   self_service = {
     categories = [
     ]
@@ -236,7 +215,6 @@ resource "jamfplatform_pro_policy" "submit_inventory_once_per_week" {
   disk_encryption = {
     action = "none"
   }
-  dock_items = {}
   efi_password = {
     of_mode = "none"
   }
@@ -246,33 +224,26 @@ resource "jamfplatform_pro_policy" "submit_inventory_once_per_week" {
     update_locate_database = false
   }
   general = {
-    category_id = var.dep_category_ids["Global"]
-    date_time_limitations = {
-    }
+    category_id                     = var.dep_category_ids["Global"]
     enabled                         = true
     frequency                       = "Once every week"
     limit_to_jamf_pro_assigned_user = false
     name                            = "${var.name_prefix}Submit Inventory - Once Per Week"
-    network_limitations = {
-    }
-    network_requirements        = "Any"
-    notify_on_each_failed_retry = false
-    offline                     = false
-    override_default_settings = {
-    }
-    retry_attempts                = -1
-    retry_event                   = "none"
-    site_id                       = "-1"
-    target_drive                  = "/"
-    trigger_checkin               = true
-    trigger_enrollment_complete   = false
-    trigger_login                 = false
-    trigger_network_state_changed = false
-    trigger_startup               = false
+    network_requirements            = "Any"
+    notify_on_each_failed_retry     = false
+    offline                         = false
+    retry_attempts                  = -1
+    retry_event                     = "none"
+    site_id                         = "-1"
+    target_drive                    = "/"
+    trigger_checkin                 = true
+    trigger_enrollment_complete     = false
+    trigger_login                   = false
+    trigger_network_state_changed   = false
+    trigger_startup                 = false
   }
   maintenance = {
     fix_byhost_files        = false
-    fix_disk_permissions    = false
     flush_system_caches     = false
     flush_user_caches       = false
     install_cached_packages = false
@@ -286,7 +257,6 @@ resource "jamfplatform_pro_policy" "submit_inventory_once_per_week" {
   packages = {
     distribution_point = "default"
   }
-  printers = {}
   restart_options = {
     delay_minutes                  = 0
     file_vault_2_reboot            = false
@@ -327,7 +297,6 @@ resource "jamfplatform_pro_policy" "submit_inventory_once_per_week" {
       user_ids       = []
     }
   }
-  scripts = {}
   self_service = {
     categories = [
     ]
@@ -347,7 +316,6 @@ resource "jamfplatform_pro_policy" "submit_inventory_self_service" {
   disk_encryption = {
     action = "none"
   }
-  dock_items = {}
   efi_password = {
     of_mode = "none"
   }
@@ -357,33 +325,26 @@ resource "jamfplatform_pro_policy" "submit_inventory_self_service" {
     update_locate_database = false
   }
   general = {
-    category_id = var.dep_category_ids["Global"]
-    date_time_limitations = {
-    }
+    category_id                     = var.dep_category_ids["Global"]
     enabled                         = true
     frequency                       = "Ongoing"
     limit_to_jamf_pro_assigned_user = false
     name                            = "${var.name_prefix}Submit Inventory - Self Service"
-    network_limitations = {
-    }
-    network_requirements        = "Any"
-    notify_on_each_failed_retry = false
-    offline                     = false
-    override_default_settings = {
-    }
-    retry_attempts                = -1
-    retry_event                   = "none"
-    site_id                       = "-1"
-    target_drive                  = "/"
-    trigger_checkin               = false
-    trigger_enrollment_complete   = false
-    trigger_login                 = false
-    trigger_network_state_changed = false
-    trigger_startup               = false
+    network_requirements            = "Any"
+    notify_on_each_failed_retry     = false
+    offline                         = false
+    retry_attempts                  = -1
+    retry_event                     = "none"
+    site_id                         = "-1"
+    target_drive                    = "/"
+    trigger_checkin                 = false
+    trigger_enrollment_complete     = false
+    trigger_login                   = false
+    trigger_network_state_changed   = false
+    trigger_startup                 = false
   }
   maintenance = {
     fix_byhost_files        = false
-    fix_disk_permissions    = false
     flush_system_caches     = false
     flush_user_caches       = false
     install_cached_packages = false
@@ -397,7 +358,6 @@ resource "jamfplatform_pro_policy" "submit_inventory_self_service" {
   packages = {
     distribution_point = "default"
   }
-  printers = {}
   restart_options = {
     delay_minutes                  = 0
     file_vault_2_reboot            = false
@@ -440,7 +400,6 @@ resource "jamfplatform_pro_policy" "submit_inventory_self_service" {
       user_ids       = []
     }
   }
-  scripts = {}
   self_service = {
     categories = [
     ]

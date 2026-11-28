@@ -46,5 +46,5 @@
   },
   "settings": [],
   "summary": "Inventory at startup and weekly, plus Self Service items to submit inventory and collect logs for support.",
-  "version": "1.0.0"
+  "version": "1.0.1"
 }

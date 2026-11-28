@@ -21,10 +21,8 @@ resource "jamfplatform_pro_policy" "install_rosetta" {
     }
   }
 
-  scripts = {
-    scripts = [{
-      id       = jamfplatform_pro_script.install_rosetta.id
-      priority = "After"
-    }]
-  }
+  script_assignments = [{
+    id       = jamfplatform_pro_script.install_rosetta.id
+    priority = "After"
+  }]
 }
