@@ -5,7 +5,7 @@
 Needs Jamf Deployer 1.3.0 or later. Earlier versions of the app can stay on 1.1.1.
 
 - **Mac Maintenance**, **Mac Provisioning**, **FileVault Key Management**, **Rosetta 2** and **Self Service Maintenance** 1.0.1 use the current names for policy settings, and leave out Fix Disk Permissions, which Jamf Pro no longer offers. The policies do exactly what they did before.
-- **Enrollment** and **Mobile Enrollment** 1.0.1, **Mac PreStages** and **iPad and iPhone PreStages** 1.0.2 use the current names for PreStage settings, which match the labels in Jamf Pro. Every PreStage keeps its settings; on iPads and iPhones, “MDM profile removable: off” is now written as “Prevent Unenrollment: on”.
+- **Enrollment** and **Mobile Enrollment** 1.0.1, **Mac PreStages** and **iPad and iPhone PreStages** 1.0.2 use the current names for PreStage settings, which match the labels in Jamf Pro. Every PreStage keeps its settings; on iPads and iPhones, “MDM profile removable: off” is now written as “Prevent Unenrollment: on”. The Mac PreStages, which hold no configuration profiles, no longer turn on installing configuration profiles during setup.
 - **Software Updates** 1.0.1 lists the Blueprints deploy permission it needs.
 - Previews of these blocks no longer show deprecation warnings.
 - The validation harness uses jamfplatform 1.10.0 and jamfprotect 0.13.0.
