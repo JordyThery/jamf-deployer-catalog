@@ -47,5 +47,5 @@
   },
   "settings": [],
   "summary": "Reissues invalid FileVault recovery keys at login and from Self Service, and rotates keys monthly.",
-  "version": "1.0.0"
+  "version": "1.0.1"
 }

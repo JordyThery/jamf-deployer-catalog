@@ -6,6 +6,8 @@ A demo building-block catalog for [Jamf Deployer](https://github.com/JordyThery/
 
 In Jamf Deployer, the Building Blocks library offers this catalog on first visit, or add any catalog repository via **Add Git Catalog…**. The app pins each tenant to a release tag, so a published update never changes a tenant until you opt in (**Baseline Updates…** on the tenant).
 
+This catalog needs Jamf Deployer 1.3.0 or later from release 1.2.0 on. Earlier versions of the app can use release 1.1.1.
+
 ## Blocks
 
 | Block | Summary |

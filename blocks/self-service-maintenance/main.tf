@@ -37,12 +37,10 @@ resource "jamfplatform_pro_policy" "flush_dns" {
     frequency   = "Ongoing"
     category_id = var.category_id
   }
-  scripts = {
-    scripts = [{
-      id       = jamfplatform_pro_script.flush_dns.id
-      priority = "After"
-    }]
-  }
+  script_assignments = [{
+    id       = jamfplatform_pro_script.flush_dns.id
+    priority = "After"
+  }]
   scope = {
     targets = {
       computer_group_ids = [var.scope_jamf_pro_group_id]

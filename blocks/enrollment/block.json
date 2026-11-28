@@ -19,6 +19,11 @@
       "settingKey": "auto_advance_setup"
     },
     {
+      "fieldPath": "automatically_advance_through_setup_assistant",
+      "resourceType": "jamfplatform_pro_computer_prestage_enrollment",
+      "settingKey": "auto_advance_setup"
+    },
+    {
       "fieldPath": "default_prestage",
       "resourceType": "jamfplatform_pro_computer_prestage_enrollment",
       "settingKey": "default_prestage"
@@ -129,5 +134,5 @@
     }
   ],
   "summary": "A computer PreStage for Automated Device Enrollment: supervised, MDM non-removable, consumer setup panes skipped.",
-  "version": "1.0.0"
+  "version": "1.0.1"
 }
