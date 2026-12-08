@@ -33,8 +33,6 @@
     "configuration-profiles:delete",
     "configuration-profiles:read",
     "configuration-profiles:update",
-    "jamf-connect-deployments:create",
-    "jamf-connect-deployments:delete",
     "jamf-connect-deployments:read",
     "jamf-connect-deployments:update"
   ],
