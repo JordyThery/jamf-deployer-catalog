@@ -1,0 +1,15 @@
+*.p8
+*.pem
+*.p12
+*.mobileprovision
+.env
+*.zip
+*.xcresult
+*.xcarchive
+*.profraw
+/*.png
+hig-review/
+.DS_Store
+.terraform/
+*.tfstate
+*.tfstate.*
