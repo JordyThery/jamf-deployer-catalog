@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **Passcode for iPads and iPhones** 1.0.1 deploys when the name prefix contains `&`, `<` or `>` (such as “R&D - ”), and refuses a minimum length or inactivity time that isn’t a whole number. Profiles with other names are unchanged.
+- **Mobile Passcode** 1.0.1 deploys when the name prefix contains `&`, `<` or `>` (such as “R&D - ”), and refuses a minimum length or inactivity time that isn’t a whole number. Profiles with other names are unchanged.
 
 ## 1.2.0 (2026-11-28)
 
