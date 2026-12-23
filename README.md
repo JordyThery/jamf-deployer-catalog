@@ -43,7 +43,7 @@ This catalog needs Jamf Deployer 1.3.0 or later from release 1.2.0 on. Earlier v
 | iPad and iPhone PreStages | Mobile PreStages for one-to-one and shared devices |
 | Saved Searches | Advanced computer and mobile device searches for the fleet groups |
 
-Every block deploys through the Jamf Platform API. The first seventeen, except Software Updates and Compliance — CIS Level 1, also deploy to tenants connected through the Jamf Pro API: its `jamfpro/` folder holds a version written for the community [jamfpro](https://github.com/deploymenttheory/terraform-provider-jamfpro) plugin, with the same settings.
+Every block deploys through the Jamf Platform API. The first seventeen, except Software Updates and Compliance — CIS Level 1, also deploy to tenants connected through the Jamf Pro API: each of those blocks has a `jamfpro/` folder with a version written for the community [jamfpro](https://github.com/deploymenttheory/terraform-provider-jamfpro) plugin, with the same settings.
 
 The four settings blocks (check-in, re-enrollment, local admin passwords, Self Service app) set tenant-wide settings. A setting can belong to one block only, and removing such a block keeps the current values in Jamf.
 
@@ -51,11 +51,13 @@ These blocks carry configuration opinions, which is exactly why they live in a c
 
 ## The fleet blocks
 
-The thirteen blocks from Fleet Foundation down form one set, built around a fleet split into one-to-one and shared devices. Fleet Foundation creates the groups, extension attributes and categories; the other twelve reference them, so select it with any of them. They keep their own groups instead of using Device Groups and Categories, and they replace some of the blocks above rather than add to them: Mac Security turns on FileVault (use it instead of FileVault), macOS Update Profiles sets updates through profiles (instead of Software Updates), and iPad and iPhone Restrictions sets a passcode policy (instead of Mobile Passcode). On Macs, the fleet's All Managed group means "first run complete", so the Mac blocks reach a Mac once Mac Provisioning's first-run workflow has finished on it. The PreStage blocks need an Automated Device Enrollment token in the tenant. These blocks deploy through the Jamf Platform API only.
+The thirteen blocks from Fleet Foundation down form one set, built around a fleet split into one-to-one and shared devices. Fleet Foundation creates the groups, extension attributes and categories; the other twelve reference them, so select it with any of them. They keep their own groups instead of using Device Groups and Categories, and they replace some of the blocks above rather than add to them: Mac Security turns on FileVault (use it instead of FileVault), macOS Update Profiles sets updates through profiles (instead of Software Updates), and iPad and iPhone Restrictions sets a passcode policy (instead of Mobile Passcode). On Macs, the fleet's All Managed group means "first run complete", so the Mac blocks reach a Mac once Mac Provisioning's first-run workflow has finished on it. These blocks deploy through the Jamf Platform API only.
 
 ## How blocks connect
 
 Every block is optional. A block that applies to a group or files objects under a category lets you pick, per tenant, one created by another selected block or, for Jamf Pro groups and categories, one that already exists in Jamf. Platform-scoped blocks (Software Updates, CIS Level 1) use a group another selected block creates. **Device Groups** and **Categories** create the usual ones, and the other blocks here default to them when both are selected — FileVault to Pilot and Security, Rosetta 2 to Apple Silicon Macs and Applications. In a block's `block.json`, a default reads `"device-groups/Pilot"`: the providing block's ID and the object's name from its `provides` list.
+
+Enrollment, Mobile Enrollment and the fleet's Mac PreStages and iPad and iPhone PreStages need the tenant's Automated Device Enrollment token uploaded first (in Jamf Deployer: the tenant's **Day 0 Setup**).
 
 ## Presets
 
