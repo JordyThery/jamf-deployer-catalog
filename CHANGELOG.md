@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Mac Preferences and Privacy** lists only the Jamf Connect permissions Jamf Account offers (Read and Update).
 - **Mobile Passcode** 1.0.1 deploys when the name prefix contains `&`, `<` or `>` (such as “R&D - ”), and refuses a minimum length or inactivity time that isn’t a whole number. Profiles with other names are unchanged.
 
 ## 1.2.0 (2026-11-28)
