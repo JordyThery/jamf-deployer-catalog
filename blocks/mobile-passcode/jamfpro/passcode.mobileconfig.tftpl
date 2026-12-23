@@ -30,7 +30,7 @@
 		<key>PayloadDescription</key>
 		<string/>
 		<key>PayloadDisplayName</key>
-		<string>${name}</string>
+		<string>${replace(replace(replace(name, "&", "&amp;"), "<", "&lt;"), ">", "&gt;")}</string>
 		<key>PayloadEnabled</key>
 		<true/>
 		<key>PayloadIdentifier</key>

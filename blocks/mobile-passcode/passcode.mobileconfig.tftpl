@@ -16,7 +16,7 @@
       <key>maxInactivity</key><integer>${max_inactivity}</integer>
     </dict>
   </array>
-  <key>PayloadDisplayName</key><string>${name}</string>
+  <key>PayloadDisplayName</key><string>${replace(replace(replace(name, "&", "&amp;"), "<", "&lt;"), ">", "&gt;")}</string>
   <key>PayloadIdentifier</key><string>com.jamfdeployer.mobile-passcode</string>
   <key>PayloadType</key><string>Configuration</string>
   <key>PayloadUUID</key><string>${upper(uuidv5("dns", name))}</string>

@@ -23,10 +23,20 @@ variable "minimum_length" {
   description = "Minimum passcode length."
   type        = number
   default     = 6
+
+  validation {
+    condition     = floor(var.minimum_length) == var.minimum_length && var.minimum_length >= 1 && var.minimum_length <= 16
+    error_message = "The minimum passcode length is a whole number from 1 to 16."
+  }
 }
 
 variable "max_inactivity_minutes" {
   description = "Minutes of inactivity before the device locks."
   type        = number
   default     = 5
+
+  validation {
+    condition     = floor(var.max_inactivity_minutes) == var.max_inactivity_minutes && var.max_inactivity_minutes >= 1
+    error_message = "The minutes of inactivity are a whole number of at least 1."
+  }
 }
