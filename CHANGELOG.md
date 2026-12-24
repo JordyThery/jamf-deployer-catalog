@@ -5,6 +5,7 @@
 Needs Jamf Deployer 1.3.0 or later.
 
 - **Check-in & Inventory** 1.0.1 lists the policy permissions (Read and Update) that Jamf needs for the check-in settings from Jamf Deployer 1.5.0 on.
+- **Check-in & Inventory**’s README says that, over the Jamf Platform API, the block removes application search paths someone added in Jamf Pro; the built-in ones, such as /Applications/, stay.
 - **Categories** 1.0.1 lists the Self Service read permission that Jamf needs to list categories through the Jamf Platform API.
 - **Mac Preferences and Privacy** lists only the Jamf Connect permissions Jamf Account offers (Read and Update).
 - **Mobile Passcode** 1.0.1 deploys when the name prefix contains `&`, `<` or `>` (such as “R&D - ”), and refuses a minimum length or inactivity time that isn’t a whole number. Profiles with other names are unchanged.
