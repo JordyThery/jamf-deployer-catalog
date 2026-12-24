@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.2.1
+## 1.2.1 (2026-12-24)
 
 Needs Jamf Deployer 1.3.0 or later.
 
