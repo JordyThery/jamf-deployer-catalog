@@ -17,6 +17,7 @@
   "permissions": [
     "categories:create",
     "categories:read",
+    "self-service:read",
     "categories:update",
     "categories:delete"
   ],
@@ -39,5 +40,5 @@
   },
   "settings": [],
   "summary": "Applications, Enrollment, Maintenance and Security categories that other blocks file their objects under.",
-  "version": "1.0.0"
+  "version": "1.0.1"
 }

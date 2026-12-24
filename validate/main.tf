@@ -2,7 +2,7 @@ terraform {
   required_providers {
     jamfplatform = {
       source  = "jamf/jamfplatform"
-      version = "1.10.0"
+      version = "1.13.0"
     }
     jamfprotect = {
       source  = "Jamf-Concepts/jamfprotect"
@@ -24,7 +24,7 @@ module "device_groups" {
 module "categories" {
   source         = "../blocks/categories"
   name_prefix    = "JD - "
-  managed_by_tag = "Managed by Jamf Deployer · categories@1.0.0"
+  managed_by_tag = "Managed by Jamf Deployer · categories@1.0.1"
 }
 
 module "extension_attributes" {
@@ -73,7 +73,7 @@ module "rosetta" {
 module "checkin_inventory" {
   source         = "../blocks/checkin-inventory"
   name_prefix    = "JD - "
-  managed_by_tag = "Managed by Jamf Deployer · checkin-inventory@1.0.0"
+  managed_by_tag = "Managed by Jamf Deployer · checkin-inventory@1.0.1"
 }
 
 module "reenrollment" {

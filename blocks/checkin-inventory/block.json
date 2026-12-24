@@ -3,7 +3,7 @@
   "name": "Check-in & Inventory",
   "summary": "How often Macs check in, whether startup and login run policies, and what inventory each Mac reports.",
   "category": "Tenant Settings",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "requires": [],
   "conflicts": [],
   "products": [
@@ -14,7 +14,9 @@
     "computer-check-in:read",
     "computer-check-in:update",
     "computer-inventory-collection-settings:read",
-    "computer-inventory-collection-settings:update"
+    "computer-inventory-collection-settings:update",
+    "policies:read",
+    "policies:update"
   ],
   "risk": "low",
   "alwaysOn": false,
